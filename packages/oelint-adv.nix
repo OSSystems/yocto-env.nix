@@ -7,14 +7,14 @@ let
 in
 ps.buildPythonApplication (finalAttrs: {
   pname = "oelint-adv";
-  version = "9.14.2";
+  version = "9.15.0";
   pyproject = true;
 
   src = pkgs.fetchFromGitHub {
     owner = "priv-kweihmann";
     repo = "oelint-adv";
     tag = finalAttrs.version;
-    hash = "sha256-llheZpVu1vEkMWTAJgLfgdnkQzvuQ3LHrBRV7kRgcxE=";
+    hash = "sha256-c0AlZYPYlDhLdfHISM7s5cQQHwC7HmICnKib7MoDaV4=";
   };
 
   postPatch = ''
