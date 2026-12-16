@@ -46,6 +46,8 @@
 
       ccSalt = cc.suffixSalt;
 
+      gccTriple = pkgs.stdenv.hostPlatform.config;
+
       localeArchive = "${pkgs.glibcLocales}/lib/locale/locale-archive";
 
       # OE-core's base-passwd ships these standard accounts/groups. On NixOS,
@@ -263,6 +265,15 @@
           for t in gcc-ar gcc-nm gcc-ranlib; do
             ln -s ${cc.cc}/bin/$t $out/usr/bin/$t
           done
+
+          # Clang looks for the GCC installation (crtbegin*.o, libgcc and the
+          # libstdc++ headers) only under /usr/lib*/gcc/<triple>/<version> and
+          # /usr/include/c++/<version>; nixpkgs keeps it in the store, so a
+          # recipe-built clang-native cannot link with --rtlib=libgcc.
+          mkdir -p $out/usr/lib64/gcc/${gccTriple} $out/usr/include/c++
+          ln -s ${cc.cc}/lib/gcc/${gccTriple}/${cc.cc.version} \
+            $out/usr/lib64/gcc/${gccTriple}/${cc.cc.version}
+          ln -s ${cc.cc}/include/c++/${cc.cc.version} $out/usr/include/c++/${cc.cc.version}
 
           # Suppress the FHS env's `/etc/X -> /.host-etc/X` symlinks by
           # giving its rootfs an entry at /etc/X; its etc-walk then
