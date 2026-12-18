@@ -6,14 +6,14 @@ let
 in
 ps.buildPythonPackage (finalAttrs: {
   pname = "oelint-data";
-  version = "1.7.1";
+  version = "1.7.2";
   pyproject = true;
 
   src = pkgs.fetchFromGitHub {
     owner = "priv-kweihmann";
     repo = "oelint-data";
     tag = finalAttrs.version;
-    hash = "sha256-Gh5MXTGKXdItYLEKUdocWMZQmTx1T8wBeBECu0P25aU=";
+    hash = "sha256-3KlUUEc7VWemZ/qfXoG6t/Mds90jgfMv6CVWh5SRyZU=";
   };
 
   build-system = [ ps.setuptools ];
